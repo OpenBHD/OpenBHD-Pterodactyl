@@ -1,0 +1,151 @@
+{
+  "_comment": "OpenBHD dedicated server. See https://github.com/OpenBHD/OpenBHD-Pterodactyl",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "name": "OpenBHD",
+  "author": "openbhd@fastmail.com",
+  "description": "Native OpenBHD on a trusted network. Upload your installed game archives into game first. Assign one private TCP port above 1023. Retail clients cannot connect.",
+  "features": [],
+  "docker_images": {
+    "OpenBHD": "ghcr.io/openbhd/openbhd-pterodactyl:dev"
+  },
+  "file_denylist": [],
+  "startup": "openbhd",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"Listening on 0.0.0.0:\"}",
+    "logs": "{}",
+    "stop": "stop"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nset -eu\numask 077\ncd /mnt/server\nmkdir -p game state mods\necho \"Upload your own Black Hawk Down archives into game before starting.\"\n",
+      "container": "docker.io/library/debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c",
+      "entrypoint": "sh"
+    }
+  },
+  "variables": [
+    {
+      "name": "Game mode",
+      "description": "coop for a campaign, dm for deathmatch or tdm for team deathmatch.",
+      "env_variable": "OB_MODE",
+      "default_value": "coop",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|in:coop,dm,tdm",
+      "field_type": "text"
+    },
+    {
+      "name": "Opening map",
+      "description": "Use BH01 for co-op, DMM_01H for DM, TDMM_01A for TDM or BH00 for practice.",
+      "env_variable": "OB_MAP",
+      "default_value": "BH01",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|regex:/^[A-Z0-9_]{4,8}$/",
+      "field_type": "text"
+    },
+    {
+      "name": "Total slots",
+      "description": "Co-op takes 2 to 4, DM 2 to 32 and TDM an even number from 4 to 32. Includes bots.",
+      "env_variable": "OB_PLAYERS",
+      "default_value": "2",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|between:2,32",
+      "field_type": "text"
+    },
+    {
+      "name": "Bot slots",
+      "description": "Reserve trailing slots for bots. Leave at least one human slot.",
+      "env_variable": "OB_BOTS",
+      "default_value": "0",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|between:0,31",
+      "field_type": "text"
+    },
+    {
+      "name": "Bot skill",
+      "description": "Choose 1, 2 or 3. Higher values increase bot accuracy.",
+      "env_variable": "OB_SKILL",
+      "default_value": "2",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|between:1,3",
+      "field_type": "text"
+    },
+    {
+      "name": "Co-op revives",
+      "description": "Set to 1 for revives in a campaign. Keep 0 for deathmatch.",
+      "env_variable": "OB_REVIVE",
+      "default_value": "0",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|in:0,1",
+      "field_type": "text"
+    },
+    {
+      "name": "Target ticks per second",
+      "description": "Use 32, 40, 64 or 125. A slow client can reduce the effective rate.",
+      "env_variable": "OB_RATE",
+      "default_value": "40",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|in:32,40,64,125",
+      "field_type": "text"
+    },
+    {
+      "name": "Frag limit",
+      "description": "Kills needed for an arena win.",
+      "env_variable": "OB_FRAGS",
+      "default_value": "10",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|between:1,100",
+      "field_type": "text"
+    },
+    {
+      "name": "Round minutes",
+      "description": "Time limit for an arena round.",
+      "env_variable": "OB_MINUTES",
+      "default_value": "15",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|integer|between:1,120",
+      "field_type": "text"
+    },
+    {
+      "name": "Map rotation",
+      "description": "Optional comma-separated map codes for this mode. The first replaces the opening map.",
+      "env_variable": "OB_ROTATION",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "nullable|string|max:256|regex:/^[A-Z0-9_,]+$/",
+      "field_type": "text"
+    },
+    {
+      "name": "Mission pack",
+      "description": "Use default or a trusted co-op pack folder under mods.",
+      "env_variable": "OB_MOD",
+      "default_value": "default",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|regex:/^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$/",
+      "field_type": "text"
+    },
+    {
+      "name": "Daily restart",
+      "description": "Use off or HH:MM in the Wings time zone.",
+      "env_variable": "OB_DAILY",
+      "default_value": "off",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:5|regex:/^[a-z0-9:]+$/",
+      "field_type": "text"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.tar
+*.tar.gz
+*.[Pp][Ff][Ff]
+*.env
+.env
+game/
+mods/
+state/
