@@ -72,9 +72,10 @@ jobs:
           ARCH: ${{ matrix.arch }}
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends skopeo
-          skopeo copy "oci-archive:$RUNNER_TEMP/$ARCH.tar" docker-daemon:openbhd-egg:qa
-          sh tests/smoke.sh openbhd-egg:qa
+          sudo apt-get install -y --no-install-recommends podman uidmap
+          # Keep the scanned OCI manifest and its zstd layers intact.
+          image=$(podman pull --quiet "oci-archive:$RUNNER_TEMP/$ARCH.tar")
+          RUNTIME=podman sh tests/smoke.sh "$image"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: github.event_name == 'push'
         with:

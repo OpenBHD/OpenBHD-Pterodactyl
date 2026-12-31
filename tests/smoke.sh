@@ -13,7 +13,8 @@ expect_error() {
         echo "Expected startup to fail without game data" >&2
         exit 1
     fi
-    printf '%s\n' "$result" | grep -F "$expected"
+    printf '%s\n' "$result"
+    printf '%s\n' "$result" | grep -Fq "$expected"
 }
 expect_error 'Upload your installed game archives'
 expect_error 'Upload your installed game archives' --user 12345:12345
