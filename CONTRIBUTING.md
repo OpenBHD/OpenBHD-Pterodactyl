@@ -1,6 +1,18 @@
 # Contributing
 
-Use a branch from `master` and a short conventional commit message. Keep the egg, its defaults and the adapter in sync. Describe the mode, architecture and test outcome in the pull request.
+## Pick an issue
+
+Check [open issues](https://github.com/OpenBHD/OpenBHD-Pterodactyl/issues) and [pull requests](https://github.com/OpenBHD/OpenBHD-Pterodactyl/pulls) for related work. Comment on the issue before starting so others can coordinate. If nothing matches, [open a report](https://github.com/OpenBHD/OpenBHD-Pterodactyl/issues/new/choose). Report security problems privately through [security advisories](https://github.com/OpenBHD/OpenBHD-Pterodactyl/security/advisories/new).
+
+## Submit a change
+
+1. Create a branch from the latest `master` in your fork. Include the issue number in the branch name.
+2. Keep the change focused. Record the panel and Wings versions, architecture, image tag and server mode where relevant.
+3. Open a pull request against `master`. Include the checks you ran and anything you could not verify. Use `Closes #123` for a complete fix or `Refs #123` for partial progress. Replace 123 with the issue number.
+
+## Project checks
+
+Use a short conventional commit message. Keep the egg, its defaults and the adapter in sync. Describe the mode, architecture and test outcome in the pull request.
 
 Run the offline checks and build a local image.
 
